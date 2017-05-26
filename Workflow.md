@@ -12,7 +12,7 @@
 * [Merge conflicts](#merge-conflicts)
 * [Code review](#code-review)
 * [Testing](#testing)
-* [Release to production](#release-to-production)
+* [Release to production](#release-to-staging-and-production)
 
 ---
 
@@ -54,11 +54,11 @@ There are three main branches automatically deployed on repository update:
 
 `release` — branch with features and fixes successfully test on the development server and ready for deployment to the production;
 
-`develop` — branch for current changes.
+`dev` — branch for current changes.
 
-**Warning!** `master`, `develop` and `release` branches should never be rebased as it can make confusions for pull request history and developers already created new branches.
+**Warning!** `master`, `dev` and `release` branches should never be rebased as it can make confusions for pull request history and developers already created new branches.
 
-For each new task from the issue tracker a developer creates a **new branch** from latest `release-*` branch (not from `develop`, `staging` or `master`).
+For each new task from the issue tracker a developer creates a **new branch** from latest `release-*` branch (not from `dev`, `staging` or `master`).
 
 If the task is a feature, the branch should be named like:
 
@@ -192,7 +192,7 @@ Before sending a pull request, make sure that **all available tests passed** (�
 
 ## Pull Requests ##
 
-Developer pushes changes to the remote repository and creates pull requests of his branch to branchs `develop`, `staging` and `master`. Pull request can include several commits, but all these commits should belong to the same task.
+Developer pushes changes to the remote repository and creates pull requests of his branch to branchs `dev`, `staging` and `master`. Pull request can include several commits, but all these commits should belong to the same task.
 
 Pull request is created with Bitbucket interface.
 
@@ -204,7 +204,7 @@ If you have some notes, write them in the pull request description or in comment
 
 Pull request is sent only when task is **fully completed**. Pull requests of partially completed tasks are not accepted.
 
-If pull request has **merge conflicts** they should be [resolved](#merge-conflicts). Merge conflicts for `develop` should be resolved right after pull request creation. Pull requests for `staging` and `master` should be resolved on tech lead request.
+If pull request has **merge conflicts** they should be [resolved](#merge-conflicts). Merge conflicts for `dev` should be resolved right after pull request creation. Pull requests for `staging` and `master` should be resolved on tech lead request.
 
 ---
 
@@ -240,7 +240,7 @@ Before setting ticket to status “Code review” and creating a pull request, t
 * All documentation and wiki should be updated (including design layouts, API endpoints, scenarios of work).
 * If the ticket task is related to UI changes, then 1) the design layouts (or link to them) should be included into this ticket; 2) screenshots of result should be added as comments to ticket; 3) design layouts should be uploaded to wiki.
 * If API endpoint is updated, the link should be added to the ticket as comment.
-* Pull request is created on Bitbucket for all main branches: `develop`, `staging` and `master`.
+* Pull request is created on Bitbucket for all main branches: `dev`, `staging` and `master`.
 * All subtickets of this ticket is done.
 * Ticket status is set to “Code review”.
 
@@ -285,22 +285,22 @@ Note that we **do not use fast-forward**. Always add `--no-ff` option.
 
 > Example:
 
-> We have destination branch — `develop`. A developer finished working in `SM-610-translate-button`.
+> We have destination branch — `dev`. A developer finished working in `SM-610-translate-button`.
 
-> He creates pull request from `SM-610-translate-button` to `develop`.
+> He creates pull request from `SM-610-translate-button` to `dev`.
 
-> If this pull request has a conflict the developer creates a new branch from `develop` and names it like `SM-610-develop-merge`. He creates pull request from `SM-610-translate-button` to `SM-610-develop-merge`.
+> If this pull request has a conflict the developer creates a new branch from `dev` and names it like `SM-610-dev-merge`. He creates pull request from `SM-610-translate-button` to `SM-610-dev-merge`.
 
-> Then he resolves the conflict in `SM-610-develop-merge`, makes merging, creates a new pull request from  `SM-610-develop-merge` to `develop`. This pull request will not have a conflict. Then tech lead merges these branches.
+> Then he resolves the conflict in `SM-610-dev-merge`, makes merging, creates a new pull request from  `SM-610-dev-merge` to `dev`. This pull request will not have a conflict. Then tech lead merges these branches.
 
-> As result we have clear working branch `SM-610-translate-button` and resolved conflict in `develop`.
+> As result we have clear working branch `SM-610-translate-button` and resolved conflict in `dev`.
 
 ```
 git checkout SM-610-translate-button
 git pull
-git checkout develop
+git checkout dev
 git pull
-git checkout -b SM-610-develop-merge
+git checkout -b SM-610-dev-merge
 git merge --no-ff SM-610-translate-button
 ```
 
@@ -311,35 +311,45 @@ If developer has a merge conflict he should make changes that are directly relat
 ## Code Review ##
 
 
-After creating a pull request the task goes for [code review](Code-Review) and then to QAs.
+After creating a pull request the task goes for [code review](Code-Review).
+
+If code review is passed then the tech lead merges the pull request into `dev`.
+
+After this, the task goes to QAs.
 
 ---
 
 ## Testing ##
 
-QAs test this task. And if everything’s is ok the tech lead merges this branch into `develop` / `staging` / `master`.
+QAs test this task. And if everything’s is ok the tech lead merges this branch into `release` (if this task has to be deployed this sprint).
 
 If something is not working or a bug is found, the branch is not merged, the corresponding pull requests are declined, and the task is returned to the developer.
 
 ---
 
-## Release to Production ##
+## Release to Staging and Production ##
 
-At the end of the sprint (or sometimes during the sprint) the tech lead merges pull requests into `master`.
+At the end of the sprint the tech lead merges `release-*` branch into `staging`.
 
-If tickets uploaded to production work normally, tech lead merges changes from `master` into latest `release-*` branch.
-Then he adds a tag with this version.
-After that he creates new `release-*` branch from the latest `release-*` branch.
+QAs do testing on the staging server as pre-production version.
+
+If all ticket on the staging server work normally, the tech lead merges `release` branch into `master`.
+Then he adds a tag with this version on `master`.
+
+QAs do smoke testing on production.
 
 > Example:
 
 > We had branch `release-0.4.1`.
 
-> Now we are working tickets. When they are complete deployed on production successully, we can merge those ticket into `release-0.4.1`.
-This means we have release version 0.4.1
+> This means all tickets in `release-0.4.1` were tested on development server.
 
-> So now we set tag `v0.4.1`.
+> Now we are working tickets. When they are complete and tested on development server, we can merge those ticket into `release-0.4.1`.
 
-> Then we create a new branch `release-0.4.2` from `release-0.4.1`. So `release-0.4.2` will be empty until next `master` update.
+> We merge `release-0.4.1` into `staging`. QAs test it. If bugs found, the corresponding tickets go back into work. If everything’s ok, we go futher.
 
-**Note:** Common developers should not merge into `develop`, `release` or `master` by themselves!
+> We merge `release-0.4.1` into `master`. This means we have release version 0.4.1. So now we set tag `v0.4.1`.
+
+> Then we create a new branch `release-0.4.2` from `release-0.4.1`. So `release-0.4.2` will be a new base branch for new tickets.
+
+**Note:** Common developers should not merge into `dev`, `staging`, `release-*` or `master` by themselves!
