@@ -12,7 +12,7 @@
 * [Merge conflicts](#merge-conflicts)
 * [Code review](#code-review)
 * [Testing](#testing)
-* [Release to production](#release-to-staging-and-production)
+* [Release to staging and production](#release-to-staging-and-production)
 
 ---
 
