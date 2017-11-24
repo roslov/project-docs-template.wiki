@@ -43,3 +43,8 @@ Mission and goals describe what we want to achieve and how we can be helpful to 
 > 1. To make profit on the provision of a shopping-sales platform.
 > 2. To sell the platform.
 > 3. To sell the base
+
+**Note!**
+
+Each feature or any change that we plan to implement in the product should be compatible with both project’s mission and goals.
+Otherwise we may waste time for development of functionality that will never be used by our users.
