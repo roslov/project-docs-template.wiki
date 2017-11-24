@@ -3,7 +3,7 @@
 Mission and goals describe what we want to achieve and how we can be helpful to users.
 
 
-**Mission:**
+## Mission ##
 
 *How we can be helpful to our clients and what problems we can solve.*
 
@@ -14,7 +14,7 @@ Mission and goals describe what we want to achieve and how we can be helpful to 
 > * To help customers make convenient and profitable online purchases for a wide range of products.
 
 
-**Product Goals:**
+## Product Goals ##
 
 *What purposes* **the product** *wants to achieve.*
 
@@ -32,7 +32,7 @@ Mission and goals describe what we want to achieve and how we can be helpful to 
 > 8. To create a database of reviews and product reviews.
 
 
-**Client Goals:**
+## Client Goals ##
 
 *What* **we** *aim to achieve.*
 
@@ -43,6 +43,8 @@ Mission and goals describe what we want to achieve and how we can be helpful to 
 > 1. To make profit on the provision of a shopping-sales platform.
 > 2. To sell the platform.
 > 3. To sell the base
+
+---
 
 **Note!**
 
