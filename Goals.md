@@ -22,21 +22,14 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 > Example:
 
-> 1 To create a single platform for online purchases of diverse products based on recommendations.
-
-> 2 To create a platform that will help sellers sell their products to customers.
-
-> 3 To create a customer base.
-
-> 4 To create a database of sellers (with ratings).
-
-> 5 To create a product base (with ratings).
-
-> 6 To create a database of experts.
-
-> 7 To create a social community of buyers.
-
-> 8 To create a database of reviews and product reviews.
+> 1. To create a single platform for online purchases of diverse products based on recommendations.
+> 2. To create a platform that will help sellers sell their products to customers.
+> 3. To create a customer base.
+> 4. To create a database of sellers (with ratings).
+> 5. To create a product base (with ratings).
+> 6. To create a database of experts.
+> 7. To create a social community of buyers.
+> 8. To create a database of reviews and product reviews.
 
 
 **Client Goals:**
@@ -47,8 +40,6 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 > Example:
 
-> 1 To make profit on the provision of a shopping-sales platform.
-
-> 2 To sell the platform.
-
-> 3 To sell the base
+> 1. To make profit on the provision of a shopping-sales platform.
+> 2. To sell the platform.
+> 3. To sell the base
