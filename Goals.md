@@ -9,8 +9,8 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 * To help...
 
-> Example:
-
+> **Example:**
+>
 > * To help customers make convenient and profitable online purchases for a wide range of products.
 
 
@@ -20,8 +20,8 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 1. To...
 
-> Example:
-
+> **Example:**
+>
 > 1. To create a single platform for online purchases of diverse products based on recommendations.
 > 2. To create a platform that will help sellers sell their products to customers.
 > 3. To create a customer base.
@@ -38,8 +38,8 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 1. To...
 
-> Example:
-
+> **Example:**
+>
 > 1. To make profit on the provision of a shopping-sales platform.
 > 2. To sell the platform.
 > 3. To sell the base
