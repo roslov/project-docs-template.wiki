@@ -1,6 +1,6 @@
 # Mission and Goals #
 
-Mission and goals describe what we what to achieve and how we are helpful to users.
+Mission and goals describe what we want to achieve and how we can be helpful to users.
 
 
 **Mission:**
