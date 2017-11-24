@@ -5,7 +5,7 @@ Mission and goals describe what we what to achieve and how we are helpful to use
 
 **Mission:**
 
-*How can we be helpful to our clients and what problems we can solve.*
+*How we can be helpful to our clients and what problems we can solve.*
 
 * To help...
 
