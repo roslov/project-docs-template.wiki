@@ -173,6 +173,27 @@ This command may fail with such an error: `The lock file is not up to date with 
 Or the result may recommend you to update some components or tell you that some packages are not supported by your PHP version, etc. In this case, update or install new packages.
 
 
+## How to fix `composer.lock`?
+
+After merging two branches or after the manual edit of `composer.json`, the validation command (`composer validate`) may result in the error: `The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. Run update to update them.`
+
+This means that the packages in `composer.lock` differ from their requirements in `composer.json`. So you need to update `composer.lock`.
+
+After the merge, the only conflict is in the `hash` and `content-hash` lines. But sometimes it may lead to package duplication or other incompatibilities.
+
+To fix this, run:
+
+```sh
+composer update --lock
+```
+
+This command will not be upgrading the packages. It will only fix the `composer.lock` file.
+
+Do not use the `composer update` command itself as it will upgrade all packages that may lead to a different business result.
+
+**Recommended template:** `composer update --lock`
+
+
 ## What other commands does Composer have?
 
 A list of all commands and options can be found in [the Composer documentation](https://getcomposer.org/doc/03-cli.md).
