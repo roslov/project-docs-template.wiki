@@ -57,7 +57,7 @@ For this, use the console commands below.
 To install a new package run:
 
 ```sh
-composer require some/component:^X.Y
+composer require {some/component}:^X.Y
 ```
 
 For example, `composer require codeception/codeception:^4.1`
@@ -69,7 +69,7 @@ In addition to this, I would recommend updating the dependencies for the install
 To do this just add the `--update-with-dependencies` option:
 
 ```sh
-composer require some/component:^X.Y --update-with-dependencies
+composer require {some/component}:^X.Y --update-with-dependencies
 ```
 
 For example, `composer require codeception/codeception:^4.1 --update-with-dependencies`
@@ -77,12 +77,12 @@ For example, `composer require codeception/codeception:^4.1 --update-with-depend
 You can also install several packages at once:
 
 ```sh
-composer require some/component:^X.Y another/component:^A.B --update-with-dependencies
+composer require {some/component}:^X.Y {another/component}:^A.B --update-with-dependencies
 ```
 
 Composer will make sure that constraints between all packages are correct.
 
-**Recommended template:** `composer require some/component:^X.Y --update-with-dependencies`
+**Recommended template:** `composer require {some/component}:^X.Y --update-with-dependencies`
 
 
 ## How to update a new package?
@@ -90,7 +90,7 @@ Composer will make sure that constraints between all packages are correct.
 To update a package the support SemVer just run:
 
 ```sh
-composer update some/component
+composer update {some/component}
 ```
 
 For example, `composer update codeception/codeception`
@@ -98,13 +98,13 @@ For example, `composer update codeception/codeception`
 If you update a package, it is good to update it with dependencies too:
 
 ```sh
-composer update some/component --with-dependencies
+composer update {some/component} --with-dependencies
 ```
 
 As well as above, you can update several components at once:
 
 ```sh
-composer update some/component another/component --with-dependencies
+composer update {some/component} {another/component} --with-dependencies
 ```
 
 For example, `composer update codeception/codeception codeception/specify --update-with-dependencies`
@@ -112,9 +112,9 @@ For example, `composer update codeception/codeception codeception/specify --upda
 If you need to upgrade the major version of a package, or if you need to change its version constraints, use `require` like for the installation:
 
 ```sh
-composer require some/component:^X.Y --update-with-dependencies
+composer require {some/component}:^X.Y --update-with-dependencies
 ```
 
 This will remove the package of an older version, install the newer package, and update the related dependencies.
 
-**Recommended template:** `composer update some/component --with-dependencies`
+**Recommended template:** `composer {update some/component} --with-dependencies`
