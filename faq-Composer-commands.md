@@ -40,3 +40,40 @@ For example, `^2.7`.
 
 This will support the semantic versioning described above.
 
+**Recommended template:** `^X.Y`
+
+
+## Why isn’t it recommended to edit the dependencies in `composer.json`?
+
+If you edit the packages in `composer.json`, it will leave `composer.lock` unchanged. This will lead to the error that both these two files are not up-to-date. And you will need to run `composer update` to sync the files and install the components. This may break your app if some components update back-incompatible changes.
+
+For this, use the console commands below.
+
+**Recommended template:** Do not edit `composer.json` manually.
+
+
+## How to install a new package?
+
+To install a new package run:
+
+```sh
+composer require some/component:^X.Y
+```
+
+For example, `composer require codeception/codeception:^4.1`
+
+This will install a new package with semantic versioning limits.
+
+In addition to this, I would recommend updating the dependencies for the installed package. This ensures that the package uses the latest stable versions of the dependant components.
+
+To do this just add the `--update-with-dependencies` option:
+
+```sh
+composer require some/component:^X.Y --update-with-dependencies
+```
+
+For example, `composer require codeception/codeception:^4.1 --update-with-dependencies`
+
+Composer will make sure that constraints between all packages are correct.
+
+**Recommended template:** `composer require some/component:^X.Y --update-with-dependencies`
