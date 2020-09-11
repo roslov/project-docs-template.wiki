@@ -168,7 +168,7 @@ This command checks the Composer files:
 composer validate
 ```
 
-This command may fail with such an error: `The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. Run update to update them.` It this case you need to update the LOCK file.
+This command may fail with such an error: `The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. Run update to update them.` It this case you need to [update the LOCK file](#how-to-fix-composerlock).
 
 Or the result may recommend you to update some components or tell you that some packages are not supported by your PHP version, etc. In this case, update or install new packages.
 
