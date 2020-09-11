@@ -117,4 +117,32 @@ composer require {some/component}:^X.Y --update-with-dependencies
 
 This will remove the package of an older version, install the newer package, and update the related dependencies.
 
-**Recommended template:** `composer {update some/component} --with-dependencies`
+**Recommended template:** `composer update {some/component} --with-dependencies`
+
+
+## How to remove a package?
+
+```sh
+composer remove {some/component}
+```
+
+This will remove a package with its dependencies.
+
+You can also remove several packages at once.
+
+**Recommended template:** `composer remove {some/component}`
+
+
+## How to validate the Composer files?
+
+Validation is needed to be sure that your JSON and LOCK files are synced (up-to-date) and that your packages are compatible with your system.
+
+This command checks the Composer files:
+
+```sh
+composer validate
+```
+
+This command may fail with such an error: `The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. Run update to update them.` It this case you need to update the LOCK file.
+
+Or the result may recommend you to update some components or tell you that some packages are not supported by your PHP version, etc. In this case, update or install new packages.
