@@ -24,3 +24,19 @@ I would recommend updating minor and patch versions as often as possible. This s
 If you have a package of version `2.7.13`, you can update without any risk to `2.7.14`, `2.8.0`, `2.8.4`, `2.11.1`, etc. But not to `3.x.x` or higher.
 
 P. S. While most packages support SemVer, not all packages still switched to it, or old packages cannot use it. So pay attention to this first.
+
+
+## What version constraints are recommended?
+
+While Composer allows using [various types of version constraints](https://getcomposer.org/doc/articles/versions.md#writing-version-constraints) I would not recommend using `*` or exact versions (like `1.2.3`).
+
+A full wildcard version allows you to update the major version that can lead to BC failures.
+
+An exact version will greatly limit the update of dependent components.
+
+My recommendation is to use [the caret version range](https://getcomposer.org/doc/articles/versions.md#caret-version-range-) with only major and minor versions.
+
+For example, `^2.7`.
+
+This will support the semantic versioning described above.
+
