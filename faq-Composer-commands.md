@@ -213,7 +213,7 @@ So the recommendation here is to update packages separately in scopes of busines
 
 `composer show -i` — displays a list of **installed** packages and their versions.
 
-`composer prohibits {some/component} ^X.Y` — displays a list of packages which **prevent** you from installing the new packages or upgrading the existing ones.
+`composer prohibits {some/component} ^X.Y` — displays a list of packages that **prevent** you from installing the new packages or upgrading the existing ones.
 
 
 ## What other commands does Composer have?
