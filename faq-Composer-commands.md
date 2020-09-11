@@ -194,6 +194,19 @@ Do not use the `composer update` command itself as it will upgrade all packages 
 **Recommended template:** `composer update --lock`
 
 
+## When to use `composer update`?
+
+It’s not recommended to use `composer update` itself (without specifying the packages). This may break your app if some components update back-incompatible changes.
+
+The only case when you can use it is when you know that all of your components support SemVer (or have safely set relations), and your business task requires updating all the packages.
+
+This also may be the case when you ofter update packages separately, and you what to update other components not updated by other tasks. Here, only a few packages may be outdated.
+
+So the recommendation here is to update packages separately in scopes of business tasks.
+
+**Recommended template:** Do not use `composer update`
+
+
 ## What other commands does Composer have?
 
 A list of all commands and options can be found in [the Composer documentation](https://getcomposer.org/doc/03-cli.md).
