@@ -45,7 +45,7 @@ This will support the semantic versioning described above.
 
 ## Why isn’t it recommended to edit the dependencies in `composer.json`?
 
-If you edit the packages in `composer.json`, it will leave `composer.lock` unchanged. This will lead to the error that both these two files are not up-to-date. And you will need to run `composer update` to sync the files and install the components. This may break your app if some components update back-incompatible changes.
+If you edit the packages in `composer.json`, it will leave `composer.lock` unchanged. This will lead to the error that both these two files are not up-to-date. And you will need to run the `composer update` command to sync the files and install the components. This may break your app if some components update back-incompatible changes.
 
 For this, use the console commands below.
 
@@ -74,6 +74,47 @@ composer require some/component:^X.Y --update-with-dependencies
 
 For example, `composer require codeception/codeception:^4.1 --update-with-dependencies`
 
+You can also install several packages at once:
+
+```sh
+composer require some/component:^X.Y another/component:^A.B --update-with-dependencies
+```
+
 Composer will make sure that constraints between all packages are correct.
 
 **Recommended template:** `composer require some/component:^X.Y --update-with-dependencies`
+
+
+## How to update a new package?
+
+To update a package the support SemVer just run:
+
+```sh
+composer update some/component
+```
+
+For example, `composer update codeception/codeception`
+
+If you update a package, it is good to update it with dependencies too:
+
+```sh
+composer update some/component --with-dependencies
+```
+
+As well as above, you can update several components at once:
+
+```sh
+composer update some/component another/component --with-dependencies
+```
+
+For example, `composer update codeception/codeception codeception/specify --update-with-dependencies`
+
+If you need to upgrade the major version of a package, or if you need to change its version constraints, use `require` like for the installation:
+
+```sh
+composer require some/component:^X.Y --update-with-dependencies
+```
+
+This will remove the package of an older version, install the newer package, and update the related dependencies.
+
+**Recommended template:** `composer update some/component --with-dependencies`
