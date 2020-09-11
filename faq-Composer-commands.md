@@ -207,6 +207,15 @@ So the recommendation here is to update packages separately in scopes of busines
 **Recommended template:** Do not use `composer update`
 
 
+## Other useful commands
+
+`composer outdated` — displays a list of packages that are **outdated**, and may be upgraded.
+
+`composer show -i` — displays a list of **installed** packages and their versions.
+
+`composer prohibits {some/component} ^X.Y` — displays a list of packages which **prevent** you from installing the new packages or upgrading the existing ones.
+
+
 ## What other commands does Composer have?
 
 A list of all commands and options can be found in [the Composer documentation](https://getcomposer.org/doc/03-cli.md).
