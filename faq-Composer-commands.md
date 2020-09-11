@@ -1,6 +1,6 @@
 # Useful commands of Composer
 
-Composer is a dependency manager for PHP.
+[Composer](https://getcomposer.org/) is a dependency manager for PHP.
 
 Below, I gathered some recommendations about Composer and widely used commands.
 
@@ -50,6 +50,31 @@ If you edit the packages in `composer.json`, it will leave `composer.lock` uncha
 For this, use the console commands below.
 
 **Recommended template:** Do not edit `composer.json` manually.
+
+
+## How to download all dependencies?
+
+During local or server deployment for your project to work, you need to install all Composer packages:
+
+```sh
+# Installs production and development dependencies — for development
+composer install
+
+# Installs only production dependencies for production use
+composer install --no-dev
+
+# Installs components and optimizes autoloader for faster usage. Installation may be slower. Instead of `--optimize-autoloader` you may use `-o`
+composer install --optimize-autoloader
+
+# Installs components in non-interactive mode
+composer install -n
+```
+
+You can combine the options.
+
+**Recommended template for development:** `composer install`
+
+**Recommended template for production:** `composer install -n -o --no-dev`
 
 
 ## How to install a new package?
@@ -146,3 +171,8 @@ composer validate
 This command may fail with such an error: `The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. Run update to update them.` It this case you need to update the LOCK file.
 
 Or the result may recommend you to update some components or tell you that some packages are not supported by your PHP version, etc. In this case, update or install new packages.
+
+
+## What other commands does Composer have?
+
+A list of all commands and options can be found in [the Composer documentation](https://getcomposer.org/doc/03-cli.md).
