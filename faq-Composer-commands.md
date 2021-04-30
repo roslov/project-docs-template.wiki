@@ -110,7 +110,7 @@ Composer will make sure that constraints between all packages are correct.
 **Recommended template:** `composer require {some/component}:^X.Y --update-with-dependencies`
 
 
-## How to update a new package?
+## How to update a package?
 
 To update a package the support SemVer just run:
 
