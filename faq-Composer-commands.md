@@ -132,7 +132,7 @@ As well as above, you can update several components at once:
 composer update {some/component} {another/component} --with-dependencies
 ```
 
-For example, `composer update codeception/codeception codeception/specify --update-with-dependencies`
+For example, `composer update codeception/codeception codeception/specify --with-dependencies`
 
 If you need to upgrade the major version of a package, or if you need to change its version constraints, use `require` like for the installation:
 
