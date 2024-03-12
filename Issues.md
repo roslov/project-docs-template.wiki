@@ -1,6 +1,6 @@
 # Issue Templates: Feature and Bug Report #
 
-There are two main issue types — **feature** (improvement, task, etc) and **bug report**.
+There are two main issue types — **feature** (improvement, task, etc.) and **bug report**.
 
 ## Feature ##
 
@@ -13,35 +13,38 @@ This issue description of this type should contain:
 * which **solution** should be used *(optional)*,
 * how to **test** it on the **development** server,
 * how to **test** it on the **production** server *(optional)*,
-* **conditions** under which the task is considered completed.
+* **acceptance criteria** under which the task is considered completed.
 
 Example:
 
 > *Title:*
 
-> Before making DNS changes, check if more than one customer will be affected
+> Add environment variable support
 
 > *Goal:*
 
-> To prevent accidental changing MX records of customers that are not in the list.
+> To be able to configure `site using` environment variables instead of configuration files.
 
 > *Problem:*
 
-> When we make DNS changes to some customers, the other ones having the same MX records will have these records changed too. We have to know about all customers affected by changes.
+> `site` uses files `inc/settings.inc.php` and `inc/settings-proj.inc.php` as configuration files. These files contain global PHP constants for different DSNs and settings. However, such an approach as its drawbacks:
 
-> *Solution:*
+> * no default values are configured — therefore, if some constant is missing then the project won’t work even locally;
+> * the project won’t work if these files are missing as they are included via include();
+> * changing configuration requires manual upload of the updated config files or manual changing of them;
+> * using config files does not comply with [the 12-Factor app methodology](https://12factor.net/);
+> * using config files is harder to dockerize.
 
-> Before applying changes, the script has to check if there are other customers with MX records that customers from the list have. If such customers are found, the script should display a notification message and not allow make changes until user confirmation.
+> *Acceptance criteria:*
 
-> *Testing:*
+> 1. `site` must use environment variables for configuration.
+> 2. `site` may use config files for local development.
 
-> On the *dev*: if we input customer ids 123, 125 and 140 (http://example.com/script.php?ids=123,125,140) the script should display notification that customers 210 and 218 will be affected. The script should not allow execution until all 123, 125, 140, 210 and 218 will be in the list.
+> *Notes:*
 
-> *Task is considered done:*
+> We may use something like [symfony/dotenv](https://packagist.org/packages/symfony/dotenv) or similar.
 
-> The script finds all affected customers.
-
-If the task is complicated and suppose to be done in several steps, it’s better to split it in subtasks. Subtasks are described similarly.
+If the task is complicated and suppose to be done in several steps, it’s better to split it in subtasks.
 
 ---
 
@@ -72,15 +75,15 @@ Example:
 
 > *Expected behavior:*
 
-> 1. Hourly statistics will be shown.
+> 1. Hourly statistics is shown.
 
 > *Actual behavior:*
 
 > 1. The “Loading” bar appears but nothing is loaded.
-> 2. In the console the error 500 appears on http://example.com/administration/stats/details?dt=201411030200
+> 2. In the console, the error 500 appears on http://example.com/administration/stats/details?dt=201411030200
 
 Bug report may contain additional fields like severity, troubleshooting, workaround, etc.
 
 Screenshots are welcome.
 
-Each bug report should fix **one bug only**. If you found several bug, they should be placed in different tasks.
+Each bug report should fix **one bug only**. If you found several bugs, they should be placed in different tasks.
