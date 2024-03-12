@@ -56,7 +56,7 @@ There are several main branches automatically deployed on repository update:
 
 `staging` — the branch pushed to the staging server;
 
-`develop` — the branch pushed to the development server;
+`develop` — the branch pushed to the development server.
 
 **Warning!** `main`, `staging`, `develop` and `release-*` branches should never be rebased as it can make confusions for pull request history and developers already created new branches.
 
@@ -195,7 +195,7 @@ Before sending a pull request, make sure that **all available tests passed** (�
 
 ## Pull Requests ##
 
-Developer pushes changes to the remote repository and creates pull requests of his branch to branchs `develop`, `staging` and `main`. Pull request can include several commits, but all these commits should belong to the same task.
+Developer pushes changes to the remote repository and creates pull requests of his branch to branches `develop`, `staging` and `main`. Pull request can include several commits, but all these commits should belong to the same task.
 
 Pull request is created with Bitbucket/GitHub/GitLab interface.
 
