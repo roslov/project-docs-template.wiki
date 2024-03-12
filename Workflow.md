@@ -70,9 +70,8 @@ feature/<issue-id>-<feature-name>
 
 where
 
-**<issue-id>** — id of task in the issue tracker;
-
-**<feature-name>** — short description of task.
+* `<issue-id>` — id of task in the issue tracker;
+* `<feature-name>` — short description of task.
 
 Example:
 
@@ -122,9 +121,8 @@ Commits are named the similar way:
 
 where
 
-**<issue-id>** — id of task in the issue tracker (we need it to tie visually to the task);
-
-**<short description>** — short description of commit.
+* `<issue-id>` — id of task in the issue tracker (we need it to tie visually to the task);
+* `<short description>` — short description of commit.
 
 Examples:
 
