@@ -48,7 +48,7 @@ We use [Git branching model ↑](http://nvie.com/posts/a-successful-git-branchin
 
 ![Git branching model](images/git-model.png)
 
-There are three main branches automatically deployed on repository update:
+There are several main branches automatically deployed on repository update:
 
 `main` — the branch pushed to the production server;
 
@@ -58,7 +58,7 @@ There are three main branches automatically deployed on repository update:
 
 `develop` — the branch pushed to the development server;
 
-**Warning!** `main`, `develop` and `release-*` branches should never be rebased as it can make confusions for pull request history and developers already created new branches.
+**Warning!** `main`, `staging`, `develop` and `release-*` branches should never be rebased as it can make confusions for pull request history and developers already created new branches.
 
 For each new task from the issue tracker a developer creates a **new branch** from latest `release-*` branch (not from `develop`, `staging` or `main`).
 
@@ -94,18 +94,18 @@ hotfix/SM-639-reg-form-translation-error
 To start work on new functionality, a developer pulls the latest `release-*` branch (to get the latest version of source code). Example:
 
 ```
-git checkout release-0.4.1
+git checkout release-1.4.1
 git pull
 ```
 Then developer creates a separate branch for a new function, fix, etc.:
 ```
-git checkout -b feature/name-branch release-0.4.1
+git checkout -b feature/name-branch release-1.4.1
 ```
 For example, if there is a task with id SM-610 and title “The button in Danish on the English version”, he may name a branch `feature/SM-610-translate-button`:
 ```
-git checkout -b feature/SM-610-translate-button release-0.4.1
+git checkout -b feature/SM-610-translate-button release-1.4.1
 ```
-Also it is possible to create a branch via Bitbucket UI.
+Also it is possible to create a branch via Bitbucket/GitHub/GitLab UI.
 
 ---
 
@@ -134,7 +134,7 @@ If we have a large project, we may add module name where changes were made:
 
 ```
 SM-675 Registration form: fixed form validation
-Registration form: fixed form validation #1234
+Registration form: fixed form validation SM-675
 ```
 
 If issue id is prefixed by `#` it is recommended to write issue id at the end of commit message:
@@ -150,10 +150,10 @@ Optionally a long description may be added to a commit.
 Commits like `Minor fixes` may be accepted if their changes does not affect component or whole system work logics. But it’s better not to use such commit naming.
 
 If commit is related to parent ticket, both sub-ticket and parent ticket IDs should be add to commit message.
-For example, if we have story #1234 and subticket #1240, that commit message may be like below:
+For example, if we have story SM-1234 and subticket SM-1240, that commit message may be like below:
 
 ```
-Registration form: fixed form validation #1240 #1234
+SM-1234 SM-1240 Registration form: fixed form validation
 ```
 
 Commit names should not contain words that do not describe direct changes: e. g. “Code review”, “Tech lead said”, “As commented by John”.
@@ -177,12 +177,14 @@ Examples of wrong commit messages:
 
 Each class or method should have [description ↑](http://phpdocu.sourceforge.net/howto.php) and **understandable name**.
 
-Methods should contain no more than **10–15 lines** of code. Its logics of work has to be understandable **without** inline comments (by method names).
+Methods should contain no more than **20–35 lines** of code. Its logics of work has to be understandable **without** inline comments (by method names).
 
 Source code has to comply with the [code style](Code-Style).
 
 All **database changes** related to the task have to be included as migrations (with code that makes changes and code that reverts them).
+
 If the code relies on some initial data in DB, this initial data should be included into migrations. All new migrations should include comments for each column, table or procedure. Each migration should contain `up`- and `down`-migrations.
+
 If we rollback migration, the DB scheme and its data should returned to the previous stage.
 
 Each task should have **tests** written by a developer. The tests check whether a component works in the way a developer designed.
@@ -216,7 +218,7 @@ To be accepted the pull request has to meet such requirements:
 * Pull request has correct name. It includes ticket IDs in its title. Example: `SM-675 Registration form: fixed form validation`
 * If new information is added to configs, a pull request description should contain information about config changes.
 * Also pull request description should contain all information for deployment process if root README.md is not enough.
-* If deployment process is changed then root README.md is changed accordingly.
+* If deployment process is changed then root `README.md` is changed accordingly.
 * Branch has correct name (short description prefixed by issue id). Example: `feature/SM-639-hotfix-reg-form-translation-error`
 * All commits are named correctly — have proper description and issue id. Examples: `SM-675 Fixed registration form validation` (ID — first, then description; if issue id is not prefixed by `#`) or `Fixed registration form validation #675` (description — first, then ID; if issue id is prefixed by `#`).
 * Pull request does not have commits not related to the task.
@@ -241,7 +243,7 @@ Before setting ticket to status “Code review” and creating a pull request, t
 * All documentation and wiki should be updated (including design layouts, API endpoints, scenarios of work).
 * If the ticket task is related to UI changes, then 1) the design layouts (or link to them) should be included into this ticket; 2) screenshots of result should be added as comments to ticket; 3) design layouts should be uploaded to wiki.
 * If API endpoint is updated, the link should be added to the ticket as comment.
-* Pull request is created on Bitbucket for all main branches: `develop`, `staging` and `main`.
+* Pull request is created on Bitbucket/GitHub/GitLab for the `develop` branch. If it is a hotfix, PRs should be created for all main branches.
 * All subtickets of this ticket is done.
 * Ticket status is set to “Code review”.
 
@@ -311,7 +313,6 @@ If developer has a merge conflict he should make changes that are directly relat
 
 ## Code Review ##
 
-
 After creating a pull request the task goes for [code review](Code-Review).
 
 If code review is passed then the tech lead merges the pull request into `develop`.
@@ -341,16 +342,16 @@ QAs do smoke testing on production.
 
 > Example:
 
-> We had branch `release-0.4.1`.
+> We had branch `release-1.4.1`.
 
-> This means all tickets in `release-0.4.1` were tested on development server.
+> This means all tickets in `release-1.4.1` were tested on development server.
 
-> Now we are working tickets. When they are complete and tested on development server, we can merge those ticket into `release-0.4.1`.
+> Now we are working tickets. When they are complete and tested on development server, we can merge those ticket into `release-1.4.1`.
 
-> We merge `release-0.4.1` into `staging`. QAs test it. If bugs found, the corresponding tickets go back into work. If everything’s ok, we go futher.
+> We merge `release-1.4.1` into `staging`. QAs test it. If bugs found, the corresponding tickets go back into work. If everything’s ok, we go futher.
 
-> We merge `release-0.4.1` into `main`. This means we have release version 0.4.1. So now we set tag `v0.4.1`.
+> We merge `release-1.4.1` into `main`. This means we have release version 1.4.1. So now we set tag `v1.4.1`.
 
-> Then we create a new branch `release-0.4.2` from `release-0.4.1`. So `release-0.4.2` will be a new base branch for new tickets.
+> Then we create a new branch `release-0.4.2` from `release-1.4.1`. So `release-0.4.2` will be a new base branch for new tickets.
 
 **Note:** Common developers should not merge into `develop`, `staging`, `release-*` or `main` by themselves!
